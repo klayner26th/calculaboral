@@ -693,14 +693,18 @@ s.addEventListener('controllerchange',()=>{if(habia&&ejemplo&&!/INPUT|SELECT/.te
 </script>
 <dialog id="salir" role="alertdialog" aria-labelledby="salirT" aria-describedby="salirP"><h2 id="salirT">¿Seguro que quieres salir?</h2><p id="salirP">Vas a perder lo que llevas hecho en esta calculadora, porque nada queda guardado.</p><button type="button" id="salirN" autofocus>Seguir aquí</button><button type="button" id="salirS">Sí, salir</button></dialog>
 <script>
-{const d=document.getElementById('salir'),irse=()=>{location.href='./'};let guardia=history.state==='guardia';
-// El gesto de volver del iPhone no se puede frenar: se deja un paso de más en el historial para alcanzar a preguntar
-const pon=()=>{if(!guardia&&sucio()){guardia=true;history.pushState('guardia','')}};
-for(const e of['input','change','click'])addEventListener(e,()=>setTimeout(pon));
-addEventListener('popstate',()=>{if(history.state==='guardia'){guardia=true;return}if(!guardia)return;guardia=false;
-  if(sucio()){for(const o of document.querySelectorAll('dialog[open]'))o.close();d.showModal()}else history.back()});
-document.getElementById('volver').addEventListener('click',e=>{e.preventDefault();sucio()?d.showModal():irse()});
+{const d=document.getElementById('salir'),irse=()=>{location.href='./'};let tocado=false;
+const pregunta=()=>{for(const o of document.querySelectorAll('dialog[open]'))if(o!==d)o.close();
+  document.getElementById('salirP').textContent=sucio()?'Vas a perder lo que llevas hecho en esta calculadora, porque nada queda guardado.':'Volverás a la pantalla de inicio.';if(!d.open)d.showModal()};
+// El gesto de volver del iPhone no se puede frenar: se deja un paso de más en el historial para alcanzar a preguntar.
+// Safari se salta los pasos creados sin tocar la pantalla, por eso se repite con el primer toque.
+const paso=()=>history.pushState('guardia','');
+if(history.state!=='guardia')paso();
+const toque=()=>{if(!tocado){tocado=true;paso()}};
+for(const e of['touchend','click','keydown'])addEventListener(e,toque,{capture:true,passive:true});
+addEventListener('popstate',()=>{tocado=false;pregunta()});
+document.getElementById('volver').addEventListener('click',e=>{e.preventDefault();pregunta()});
 document.getElementById('salirS').onclick=irse;document.getElementById('salirN').onclick=()=>d.close();
-d.onclick=e=>{if(e.target===d)d.close()};d.addEventListener('close',()=>setTimeout(pon))}
+d.onclick=e=>{if(e.target===d)d.close()}}
 </script>
 </body></html>
