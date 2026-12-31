@@ -302,7 +302,7 @@ function readSheet(ws,name,file){
 
 /* ---------- Estado ---------- */
 const FIJO={pct:20.83,div:210}; // porcentaje de liquidación y horas al mes: no editables
-let S={drafts:[],cur:0,skip:[],year:null,mon:null},Q={},cfg={sal:{},...FIJO},loaded=false,saveable=false,undo=null,tt;
+let S={drafts:[],cur:0,skip:[],year:null,mon:null},Q={},cfg={sal:{},...FIJO},loaded=false,undo=null,tt;
 const id=q=>q.y+'-'+String(q.m).padStart(2,'0')+'-'+q.h;
 const label=q=>(q.h===1?'1 al 15':'16 al '+new Date(q.y,q.m,0).getDate())+' de '+M[q.m-1].toLowerCase()+' de '+q.y;
 const sueldo=()=>cfg.sal?.[S.year]||0;
@@ -314,11 +314,7 @@ const list=()=>Object.values(Q).filter(q=>q.y===S.year).sort((a,b)=>id(a)<id(b)?
 // Todo el año se valora con las fórmulas de la quincena más reciente (recargos vigentes por ley).
 const basis=l=>l.at(-1)||null;
 const say=(t,u)=>{clearTimeout(tt);const b=$('toast');b.hidden=true;b.textContent=t;void b.offsetWidth;b.hidden=false;if(u){const x=document.createElement('button');x.textContent='Deshacer';x.onclick=()=>{b.hidden=true;u()};b.append(x)}tt=setTimeout(()=>b.hidden=true,u?9000:4000)};
-const CAJA='horas-extras',lee=()=>JSON.parse(localStorage.getItem(CAJA)||'{}');
-const put=async(k,v)=>{ // escribe o borra un dato en este teléfono
-  if(!saveable)return true;
-  try{const o=lee();if(v)o[k]=v;else delete o[k];localStorage.setItem(CAJA,JSON.stringify(o));return true}
-  catch(e){say('No se pudo guardar en este teléfono. Libera espacio e inténtalo otra vez.');return false}};
+const put=async()=>true; // nada se guarda: los datos viven solo mientras la página está abierta
 const clean=q=>({y:q.y,m:q.m,h:q.h,div:q.div,hours:q.hours,fac:q.fac,name:q.name||'',file:q.file||''});
 
 /* ---------- Pantalla ---------- */
@@ -511,7 +507,7 @@ function editor(){
   S.cur=Math.min(S.cur||0,Math.max(S.drafts.length-1,0));const d=S.drafts[S.cur],box=$('edit');box.hidden=!d;render();if(!d)return;
   const n=S.drafts.length,names=[...new Set(Object.values(Q).map(q=>q.name).filter(Boolean))];
   const opt=(a,v)=>a.map(([x,t])=>`<option value="${x}" ${x===v?'selected':''}>${t}</option>`).join('');
-  box.firstElementChild.innerHTML=`<h2>${d.edit?'Corregir quincena':d.file?'Revisa y guarda':'Quincena a mano'}</h2>
+  box.firstElementChild.innerHTML=`<h2>${d.edit?'Corregir quincena':d.file?'Revisa y agrega':'Quincena a mano'}</h2>
   <p class="soft" style="margin-top:8px">${d.file?'Leído de '+esc(d.file)+(d.tab?', pestaña «'+esc(d.tab)+'»':'')+'.'+(d.por?(' Mes tomado de '+d.por+'.').replace('de el ','del '):''):'Escribe las cantidades de la quincena.'}</p>
   ${n>1?`<p style="margin-top:18px">Encontré ${n} nóminas. Toca una para revisarla.</p><div id="tabs"></div>`:''}${S.skip?.length?`<p class="soft" style="margin-top:12px">Pestañas que no son nóminas y omití: ${esc(S.skip.join(', '))}.</p>`:''}
   <div class="fields"><label for="dm">Mes<select id="dm">${opt([[0,'Elige el mes'],...M.map((m,i)=>[i+1,m])],d.m)}</select></label>
@@ -519,18 +515,18 @@ function editor(){
   <label for="dy">Año<input id="dy" inputmode="numeric" value="${d.y}"></label></div>
   <div id="notes"></div>
   <table><thead><tr><th>Tipo de hora</th><th>Cantidad</th></tr></thead><tbody>${T.map(([k,t])=>`<tr><td><div class="t">${chip(k)}<div><label for="h-${k}" style="display:block">${t}</label><small>${form(d,k)}</small></div></div></td><td><input id="h-${k}" data-k="${k}" inputmode="decimal" value="${d.hours[k]?H(d.hours[k]):''}" placeholder="0"></td></tr>`).join('')}</tbody></table>
-  <div class="row" style="margin-top:18px"><button class="pri" id="sv">${ic('check')}Guardar ${n>1?'solo esta':'quincena'}</button>${n>1?`<button id="all"></button>`:''}<button id="cx">${ic('x')}${n>1?'Omitir esta':'Cancelar'}</button>${n>1?'<button id="cxa">Cancelar todas</button>':''}</div>`;
+  <div class="row" style="margin-top:18px"><button class="pri" id="sv">${ic('check')}${d.edit?'Aplicar cambios':n>1?'Agregar solo esta':'Agregar quincena'}</button>${n>1?`<button id="all"></button>`:''}<button id="cx">${ic('x')}${n>1?'Omitir esta':'Cancelar'}</button>${n>1?'<button id="cxa">Cancelar todas</button>':''}</div>`;
   const good=x=>x.m>0&&x.h>0&&x.y>2000&&x.y<2100&&x.div>0;
   const dup=x=>x.m&&x.h&&S.drafts.some(y=>y!==x&&id(y)===id(x)),listas=()=>S.drafts.filter(x=>good(x)&&!dup(x));
   const live=()=>{
     if(n>1){
       $('tabs').innerHTML=S.drafts.map((x,i)=>`<button data-i="${i}" aria-pressed="${x===d}"><b>${esc(x.tab||x.file)}</b><span>${x.m&&x.h?(x.h===1?'1.ª':'2.ª')+' quincena de '+M[x.m-1].toLowerCase()+' de '+x.y:x.m?M[x.m-1]+', falta la quincena':'falta el mes'}${dup(x)?' (repetida)':good(x)&&Q[id(x)]?' (reemplaza)':''}</span></button>`).join('');
-      const c=listas().length;$('all').textContent=c===n?`Guardar las ${n}`:`Guardar las ${c} listas`;$('all').disabled=!c||!loaded;
+      const c=listas().length;$('all').textContent=c===n?`Agregar las ${n}`:`Agregar las ${c} listas`;$('all').disabled=!c||!loaded;
     }
     const w=[];
     if(!d.m||!d.h)w.push(d.file?`No encontré ${!d.m?'el mes':'la quincena'} en el nombre del archivo ni en la pestaña. Elígelo arriba.`:'Elige el mes y la quincena.');
-    if(good(d)&&Q[id(d)]&&d.edit!==id(d))w.push('Ya hay una nómina guardada para ese periodo. Al guardar se reemplaza.');
-    if(d.name&&names.length&&!names.some(x=>norm(x)===norm(d.name)))w.push(`Esta nómina está a nombre de ${d.name}, y las guardadas son de ${names.join(', ')}.`);
+    if(good(d)&&Q[id(d)]&&d.edit!==id(d))w.push('Ya cargaste una nómina de ese periodo. Si agregas esta, la reemplaza.');
+    if(d.name&&names.length&&!names.some(x=>norm(x)===norm(d.name)))w.push(`Esta nómina está a nombre de ${d.name}, y las cargadas son de ${names.join(', ')}.`);
     if(dup(d))w.push('Otra nómina de esta carga tiene el mismo periodo. Corrige una de las dos u omítela.');
     const raras=(d.warn||[]).filter(x=>x[0]!=='#');for(const x of d.warn||[])if(x[0]==='#')w.push(x.slice(1));
     if(raras.length)w.push('Estas filas tienen cantidad pero no las reconocí, y no se suman: '+raras.join('; ')+'.');
@@ -547,7 +543,7 @@ function editor(){
     for(const x of a){const k=id(x),v=clean(x);if(!await put(k,v)){editor();return}
       Q[k]=v;if(x.edit&&x.edit!==k&&await put(x.edit,null))delete Q[x.edit];
       S.drafts=S.drafts.filter(y=>y!==x);S.year=x.y;S.mon=x.m;c++}
-    if(!S.drafts.length)S.skip=[];editor();say(c>1?c+' quincenas guardadas.':'Quincena guardada.');if(S.drafts.length)box.scrollIntoView();else ir('meses')};
+    if(!S.drafts.length)S.skip=[];editor();say(c>1?c+' quincenas agregadas.':d.edit?'Cambios aplicados.':'Quincena agregada.');if(S.drafts.length)box.scrollIntoView();else ir('meses')};
   $('sv').onclick=()=>save([d]);if($('all')){$('all').onclick=()=>save(listas());$('cxa').onclick=()=>{S.drafts=[];S.skip=[];editor()};$('tabs').onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.cur=+b.dataset.i;editor();$('tabs').children[S.cur]?.focus()}}}
   $('cx').onclick=()=>{S.drafts.splice(S.cur,1);if(!S.drafts.length)S.skip=[];editor()};
   live();
@@ -579,7 +575,7 @@ $('sal').onblur=()=>{if(st0)saveSal();$('sal').value=sueldo()?$$(sueldo()):''};
 $('sal').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 // Borra todas las quincenas guardadas (de todos los años). El sueldo se conserva.
 $('wipe2').onclick=$('wipe').onclick=()=>{const a=Object.values(Q),ys=[...new Set(a.map(q=>q.y))].sort();
-  $('askP').textContent=`Se ${a.length>1?`eliminarán las ${a.length} quincenas guardadas`:'eliminará la única quincena guardada'} de ${ys.join(', ')}. Tu sueldo se conserva.`;$('ask').showModal();$('askN').focus()};
+  $('askP').textContent=`Se ${a.length>1?`eliminarán las ${a.length} quincenas cargadas`:'eliminará la única quincena cargada'} de ${ys.join(', ')}. Tu sueldo se conserva.`;$('ask').showModal();$('askN').focus()};
 $('askN').onclick=()=>$('ask').close();
 $('askY').onclick=async()=>{
   $('ask').close();const old=Object.fromEntries(Object.entries(Q).map(([k,q])=>[k,structuredClone(clean(q))])),gone=[];
@@ -592,13 +588,9 @@ let w0=innerWidth<560;addEventListener('resize',()=>{if(w0!==innerWidth<560){w0=
 
 /* ---------- Arranque ---------- */
 const msg=t=>{$('msg').hidden=!t;$('msg').querySelector('span').textContent=t||''};
-try{const o=lee();for(const k in o){const v=o[k];if(k==='ajustes')cfg={...cfg,...v,...FIJO};else if(v&&v.y&&v.hours)Q[k]=v}
-  localStorage.setItem(CAJA+'-prueba','1');localStorage.removeItem(CAJA+'-prueba');saveable=true;msg('')}
-catch(e){msg('Este navegador no deja guardar: lo que subas se calcula, pero se pierde al cerrar la página.')}
-loaded=true;editor();
-// Si cambia en otra pestaña, se vuelve a leer
-addEventListener('storage',e=>{if(e.key===CAJA&&!S.drafts.length)location.reload()});
-addEventListener('pagehide',()=>{if(st0)saveSal()});
+try{localStorage.removeItem('horas-extras')}catch{} // lo que dejaron versiones anteriores
+$('sal').value='';msg('');loaded=true;editor();
+addEventListener('pageshow',e=>{if(e.persisted)location.reload();else render()});
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
 </script></body></html>
