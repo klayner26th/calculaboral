@@ -1,12 +1,12 @@
 {
- "name": "Mi liquidación",
- "short_name": "Mi liquidación",
+ "name": "Mis calculadoras",
+ "short_name": "Calculadoras",
  "lang": "es-CO",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#17103a",
- "theme_color": "#17103a",
+ "background_color": "#0d1b4c",
+ "theme_color": "#0d1b4c",
  "icons": [
   {
    "src": "icono-192.png",
