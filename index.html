@@ -17,28 +17,62 @@ if(/[#&]sueldo=/.test(location.hash))location.replace('liquidacion.html'+locatio
 @font-face{font-family:"Plus Jakarta Sans";src:url(jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:1fr auto;background:radial-gradient(90% 60% at 100% 0,#2f6bff 0,#2f6bff00 70%),radial-gradient(90% 55% at 0 100%,#6b3fd0 0,#6b3fd000 70%),#0d1b4c;background-attachment:fixed;color:#fff;font:500 17px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
-main{align-self:center;width:100%;max-width:560px;margin:auto;text-align:center}
-h1{font-size:clamp(32px,9vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
-main>p{color:#d3dcff;margin-top:10px}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,4vw,28px);margin-top:44px}
-nav a{color:inherit;text-decoration:none;font-size:18px;font-weight:700;line-height:1.25;border-radius:28px;-webkit-tap-highlight-color:transparent;animation:sale .6s cubic-bezier(.2,.8,.2,1) both}
-nav a+a{animation-delay:.1s}
-nav svg{display:block;width:100%;max-width:200px;margin:0 auto 16px;border-radius:23%;box-shadow:0 18px 40px #0006;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-nav a:active svg{transform:scale(.94)}@media(hover:hover){nav a:hover svg{transform:translateY(-5px)}}
-nav a:focus-visible{outline:3px solid #fff;outline-offset:8px}
-@keyframes sale{from{opacity:0;transform:translateY(26px) scale(.92)}}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;background:#0d1b4c;color:#fff;font:500 16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+#fondo{position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 55% at 100% 0,#2f6bff,#2f6bff00 70%),radial-gradient(90% 50% at 0 100%,#6b3fd0,#6b3fd000 70%),#0d1b4c}#fondo svg{width:100%;height:100%;display:block}
+main{width:100%;max-width:480px;margin:auto}
+h1{font-size:clamp(31px,9vw,40px);font-weight:800;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+main>p{color:#d3dcff;margin-top:10px;font-size:17px}
+nav{display:grid;gap:18px;margin-top:28px}
+nav a{display:grid;grid-template-columns:clamp(72px,23vw,92px) minmax(0,1fr);gap:16px;align-items:center;background:#fff;color:#0d1b4c;text-decoration:none;border-radius:28px;padding:20px 18px 22px;box-shadow:0 18px 40px #0004;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .16s cubic-bezier(.2,.8,.2,1);animation:sale .6s cubic-bezier(.2,.8,.2,1) backwards}
+nav a+a{animation-delay:.1s}nav a:active,nav a.on{transform:scale(.965)}
+nav b{display:block;font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.02em}nav span span{display:block;color:#46527c;font-size:15px;margin-top:6px}
+nav svg,#capa svg{display:block;width:100%;border-radius:24%}nav a:first-child svg{box-shadow:0 10px 22px #0d1b4c4d,0 2px 6px #0d1b4c33}
+nav a:focus-visible{outline:3px solid #ffc91f;outline-offset:3px}
+#capa{position:fixed;inset:0;z-index:8;overflow:hidden}#capa div{position:absolute;left:0;top:0}
+.gira,.late,.manos,.casco,.moneda,.mas{transform-box:fill-box;transform-origin:center}.manos{transform-origin:100% 68%}.casco{transform-origin:50% 90%}
+@keyframes sale{from{opacity:0;transform:translateY(26px) scale(.95)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #inst{max-width:560px;width:100%;margin:28px auto 0;padding:16px 18px;border-radius:20px;background:#ffffff1f;font-size:15px}#inst b{display:block;font-size:16px;margin-bottom:4px}
 #inst button{font:inherit;font-weight:700;margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:14px;background:#fff;color:#0d1b4c}
 [hidden]{display:none!important}
 </style></head><body>
+<div id="fondo" aria-hidden="true"><svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#9db8ff" stroke-width=".7"><path id="onda" opacity=".34"/><path id="rosa" opacity=".3"/></g></svg></div>
 <main><h1>¿Qué quieres calcular?</h1><p>Toca una calculadora para abrirla.</p>
 <nav aria-label="Calculadoras">
-<a href="liquidacion.html"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#fff"/><g fill="none" stroke-width="140"><g transform="rotate(-90 512 512)"><circle cx="512" cy="512" r="300" pathLength="100" stroke="#2f6bff" stroke-dasharray="36 64"/><circle cx="512" cy="512" r="300" pathLength="100" stroke="#f76c52" stroke-dasharray="28 72" stroke-dashoffset="-38"/><circle cx="512" cy="512" r="300" pathLength="100" stroke="#1fb19c" stroke-dasharray="15 85" stroke-dashoffset="-68"/><circle cx="512" cy="512" r="300" pathLength="100" stroke="#a974ff" stroke-dasharray="13 87" stroke-dashoffset="-85"/></g></g><path d="M590 440q-14-46-78-46-76 0-76 54 0 46 76 62 84 16 84 68 0 56-84 56-70 0-86-50M512 352v320" fill="none" stroke="#0d1b4c" stroke-width="34" stroke-linecap="round"/></svg>Liquidación laboral</a>
-<a href="horas.html"><svg viewBox="-5 -3 58 58" aria-hidden="true"><path d="M-5-3h58v58H-5z" fill="#0f2c49"/><circle cx="21" cy="28" r="16" fill="#fff"/><circle cx="21" cy="28" r="12.6" fill="#dbe9ff"/><path d="M21 21v7.500l-5.500 3.500" fill="none" stroke="#0f2c49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.500 15.500a12.500 12.500 0 0 1 25 0z" fill="#ffc91f"/><path d="M18 3.600h6v8h-6z" fill="#e0a800"/><rect x="4.500" y="14" width="33" height="4.600" rx="2.300" fill="#ffc91f" stroke="#0f2c49" stroke-width="1.200"/><circle cx="35.500" cy="35.500" r="11.300" fill="#19a974" stroke="#0f2c49" stroke-width="2"/><path d="M39.300 31.700q-1.300-1.900-3.800-1.900c-2.300 0-3.900 1.100-3.900 2.800 0 4 7.900 1.900 7.900 5.900 0 1.700-1.700 2.900-4 2.900q-2.700 0-4.100-2M35.500 27.600v15.800" fill="none" stroke="#fff" stroke-width="2.100" stroke-linecap="round"/><path d="M42 5v9M37.500 9.500h9" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/></svg>Liquidación de horas extras</a>
+<a href="liquidacion.html" data-c="#0d1b4c"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#fff"/><g class="gira" fill="none" stroke-width="140"><g transform="rotate(-90 512 512)"><circle cx="512" cy="512" r="300" pathLength="100" stroke="#2f6bff" stroke-dasharray="36 64"/><circle cx="512" cy="512" r="300" pathLength="100" stroke="#f76c52" stroke-dasharray="28 72" stroke-dashoffset="-38"/><circle cx="512" cy="512" r="300" pathLength="100" stroke="#1fb19c" stroke-dasharray="15 85" stroke-dashoffset="-68"/><circle cx="512" cy="512" r="300" pathLength="100" stroke="#a974ff" stroke-dasharray="13 87" stroke-dashoffset="-85"/></g></g><path class="late" d="M590 440q-14-46-78-46-76 0-76 54 0 46 76 62 84 16 84 68 0 56-84 56-70 0-86-50M512 352v320" fill="none" stroke="#0d1b4c" stroke-width="34" stroke-linecap="round"/></svg><span><b>Liquidación laboral</b><span>Calcula lo que te deben al salir del trabajo: salario, prima, cesantías, vacaciones e indemnización.</span></span></a>
+<a href="horas.html" data-c="#0f2c49"><svg viewBox="-5 -3 58 58" aria-hidden="true"><path d="M-5-3h58v58H-5z" fill="#0f2c49"/><circle cx="21" cy="28" r="16" fill="#fff"/><circle cx="21" cy="28" r="12.6" fill="#dbe9ff"/><path class="manos" d="M21 21v7.500l-5.500 3.500" fill="none" stroke="#0f2c49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="casco"><path d="M8.500 15.500a12.500 12.500 0 0 1 25 0z" fill="#ffc91f"/><path d="M18 3.600h6v8h-6z" fill="#e0a800"/><rect x="4.500" y="14" width="33" height="4.600" rx="2.300" fill="#ffc91f" stroke="#0f2c49" stroke-width="1.200"/></g><g class="moneda"><circle cx="35.500" cy="35.500" r="11.300" fill="#19a974" stroke="#0f2c49" stroke-width="2"/><path d="M39.300 31.700q-1.300-1.900-3.800-1.900c-2.300 0-3.900 1.100-3.900 2.800 0 4 7.900 1.900 7.900 5.900 0 1.700-1.700 2.900-4 2.900q-2.700 0-4.100-2M35.500 27.600v15.800" fill="none" stroke="#fff" stroke-width="2.100" stroke-linecap="round"/></g><path class="mas" d="M42 5v9M37.500 9.500h9" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/></svg><span><b>Liquidación de horas extras</b><span>Calcula lo que te corresponde por tus horas extras diurnas, nocturnas, festivas y de emergencia. Solo sube tu nómina en Excel y escribe tu sueldo.</span></span></a>
 </nav></main>
+<div id="capa" hidden></div>
 <div id="inst" hidden><b>Instálala en tu iPhone</b>En Safari toca Compartir y luego «Agregar a inicio».<br><button type="button">Entendido</button></div>
+<script>
+// Textura de billete: ondas entrelazadas y una roseta
+{const {sin,cos,PI}=Math,f=p=>'M'+p.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L');let o='',r='';
+for(let k=0;k<2;k++)for(let i=0;i<24;i++){const p=[];for(let x=-10;x<421;x+=7)p.push([x,560+i*9+(46-i*1.6)*sin(x/62+k*PI+i*.05)+18*sin(x/140+1)]);o+=f(p)}
+for(let k=0;k<16;k++){const p=[];for(let j=0;j<217;j++){const t=j*PI/108,a=(150+34*sin(9*t+k*.39))*(1-k*.035);p.push([330+a*cos(t),110+a*sin(t)])}r+=f(p)}
+document.getElementById('onda').setAttribute('d',o);document.getElementById('rosa').setAttribute('d',r)}
+// Al tocar una tarjeta su icono cobra vida, crece hasta llenar la pantalla y se abre la calculadora
+{const capa=document.getElementById('capa'),SAL='cubic-bezier(.2,.8,.2,1)',espera=ms=>new Promise(r=>setTimeout(r,ms)),abrir=a=>{location.href=a.href};let ocupado=false;
+const limpia=()=>{ocupado=false;capa.hidden=true;capa.innerHTML='';for(const x of document.querySelectorAll('nav a')){x.classList.remove('on');x.querySelector('svg').getAnimations().forEach(n=>n.cancel())}};
+const vive=s=>{const a=(c,k,o)=>s.querySelector(c)?.animate(k,{duration:620,easing:SAL,...o});
+  s.animate([{transform:'none'},{transform:'scale(1.14)',offset:.45},{transform:'scale(1.06)'}],{duration:620,easing:'ease-in-out',fill:'forwards'});
+  a('.gira',[{transform:'rotate(0)'},{transform:'rotate(360deg)'}]);
+  a('.late',[{transform:'scale(1)'},{transform:'scale(.6)',offset:.3},{transform:'scale(1.3)',offset:.7},{transform:'scale(1)'}]);
+  a('.manos',[{transform:'rotate(0)'},{transform:'rotate(720deg)'}],{easing:'ease-in-out'});
+  a('.casco',[{transform:'none'},{transform:'translateY(-3px) rotate(-14deg)',offset:.4},{transform:'none'}]);
+  a('.moneda',[{transform:'scaleX(1)'},{transform:'scaleX(-1)',offset:.5},{transform:'scaleX(1)'}],{easing:'ease-in-out'});
+  a('.mas',[{transform:'scale(1)'},{transform:'scale(1.5) rotate(90deg)',offset:.5},{transform:'scale(1) rotate(180deg)'}])};
+for(const a of document.querySelectorAll('nav a'))a.addEventListener('click',async e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(ocupado)return;ocupado=true;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&a.animate)try{
+    const s=a.querySelector('svg');a.classList.add('on');vive(s);await espera(560);
+    const q=s.getBoundingClientRect(),W=innerWidth,H=innerHeight,ico=document.createElement('div'),paso={duration:600,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'};
+    ico.style.width=q.width+'px';ico.append(s.cloneNode(true));capa.replaceChildren(ico);capa.style.background=a.dataset.c;capa.hidden=false;
+    ico.animate([{transform:`translate(${q.left}px,${q.top}px)`},{transform:`translate(${(W-q.width)/2}px,${(H-q.width)/2}px) scale(1.5)`}],paso);
+    capa.animate([{clipPath:`circle(${q.width*.62}px at ${q.left+q.width/2}px ${q.top+q.height/2}px)`},{clipPath:`circle(${Math.hypot(W,H)/2+40}px at ${W/2}px ${H/2}px)`}],paso);
+    await espera(600)}catch{}
+  abrir(a)});
+addEventListener('pageshow',e=>{if(e.persisted)limpia()});addEventListener('pagehide',()=>setTimeout(limpia))}
+</script>
 <script>
 {const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), app=navigator.standalone||matchMedia('(display-mode:standalone)').matches, d=document.getElementById('inst');let ya;
 try{ya=localStorage.getItem('inst')}catch{}
